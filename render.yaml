@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: lumina-insight-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_START_LOCAL_SERVICES
+        value: "true"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://lumina-insight.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
